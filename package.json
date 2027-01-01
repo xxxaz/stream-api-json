@@ -50,11 +50,12 @@
     ],
     "scripts": {
         "clean": "rm -rf ./*.tsbuildinfo ./*.tgz ./types ./esm ./cjs",
-        "transpile": "tsc -b tsconfig-types.json tsconfig-esm.json tsconfig-cjs.json",
+        "transpile": "tsc -b tsconfig-types.json tsconfig-esm.json tsconfig-cjs.json && node -e \"require('node:fs').writeFileSync('cjs/package.json', JSON.stringify({ type: 'commonjs' }))\"",
         "build": "pnpm run clean && pnpm run transpile",
         "prepublishOnly": "pnpm run build && pnpm test",
         "docs": "typedoc --out ./docs/ ./src/",
         "test": "jest",
+        "test:exports": "pnpm run build && node test/exports.mjs",
         "demo": "node --no-warnings=ExperimentalWarning --loader=ts-node/esm ./demo/server.js"
     },
     "devDependencies": {
